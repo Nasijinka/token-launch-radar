@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tag">Which protocol that records no token yet is worth farming next — and what would that token be worth?</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" aria-label="How the value model works">
+  <h2>How to read this board</h2>
+  <p><strong>Implied value</strong> = compressed TVL &times; category mcap/TVL multiple &times; launch probability &times; momentum &times; chain breadth.
+  The multiple is the median market-cap-to-TVL of protocols in the same category whose token already trades, shrunk toward the global median so thin categories cannot dominate.
+  TVL is compressed (0.8 exponent above the $50M floor): size saturates. Launch probability is a category prior — user-facing venues score high, service businesses and infrastructure score low — aged by how long the protocol has already run with no token recorded.
+  It is an estimate for ranking farm effort, not a price prediction, and it never claims a token will launch.</p>
+</section>
+
+<section class="controls" aria-label="Filter and sort">
+  <label>Search <input id="q" type="search" placeholder="name, category, chain"></label>
+  <label>Category <select id="cat"></select></label>
+  <label>List
+    <select id="list">
+      <option value="all">All pre-token</option>
+      <option value="watchlist">Watchlist only ($50M+ floor)</option>
+      <option value="early">Early only (below floor)</option>
+    </select>
+  </label>
+  <label>Min TVL
+    <select id="mintvl">
+      <option value="0">Any</option><option value="10000000">$10M+</option>
+      <option value="50000000">$50M+</option><option value="100000000">$100M+</option>
+      <option value="500000000">$500M+</option>
+    </select>
+  </label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Implied value</option><option value="tvl">TVL</option>
+      <option value="prob">Launch chance</option><option value="change">7d change</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Launch chance</th>
+        <th class="num">Implied value</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen the search or lower the TVL floor.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="live" aria-label="Already tokened">
+  <h2>Already live — set aside, not ranked</h2>
+  <p id="live-note"></p>
+  <div class="chips" id="live-chips"></div>
+</section>
+
+<footer>
+  <p>Snapshot: DefiLlama protocol data sealed by make.fun. “Records no token” means the snapshot carries no token for it — a protocol may still have one its record does not show.
+  Farming can lose money: smart-contract, depeg and points-programme risk are real, and most pre-token protocols never airdrop. Size accordingly.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
